@@ -1,121 +1,1257 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="PkLa_ViOo6FAHpvh8SacceMb95o9tePRdrqLNBz9X1M" />
+<meta name="robots" content="index, follow">
 
-    <!-- 🔐 Google Site Verification -->
-    <meta name="google-site-verification" content="PkLa_ViOo6FAHpvh8SacceMb95o9tePRdrqLNBz9X1M" />
+<title>JS to TS Converter Tool – JavaScript to TypeScript, Python to JavaScript Online</title>
 
-    <!-- SEO Potenciado -->
-    <title>Code Converter Tools – JavaScript, TypeScript & Python Online Converters</title>
+<meta name="description" content="Free online code converter. Convert JavaScript to TypeScript, Python to JavaScript, TypeScript to JavaScript, and Python to TypeScript. Instant client-side conversion. No login required.">
 
-    <meta name="description" content="Convert code between JavaScript, TypeScript, and Python with powerful online tools. Multi-language converters for developers.">
+<meta name="keywords" content="js to ts converter tool, javascript to typescript converter tool, javascript converter, typescript converter, python to js converter, convert python to javascript, convert js to python, javascript to typescript online, python to javascript converter online">
 
-    <meta name="keywords" content="
-    code converter online,
-    javascript to typescript converter,
-    python to javascript converter,
-    python to typescript converter,
-    typescript to javascript converter,
-    multi language code converter,
-    code transformation tools,
-    convert code between languages,
-    js ts converter online,
-    developer tools code converter
-    ">
+<link rel="canonical" href="https://franrivalbigprojects.github.io/code-transform-tools/">
 
-    <meta name="author" content="AI Tools Suite">
+<meta property="og:title" content="JS to TS Converter Tool – JavaScript TypeScript Python Online Converter">
+<meta property="og:description" content="Convert JavaScript to TypeScript, Python to JavaScript, TypeScript to JavaScript online. Free, instant, no login.">
+<meta property="og:type" content="website">
 
-    <!-- Open Graph -->
-    <meta property="og:title" content="Code Converter Tools – Multi-Language Conversion">
-    <meta property="og:description" content="Convert JavaScript, TypeScript, and Python code instantly.">
-    <meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <!-- Estilos -->
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 40px;
-            background: #020617;
-            color: #e2e8f0;
-        }
-        h1 {
-            color: #a78bfa;
-        }
-        p {
-            max-width: 900px;
-            line-height: 1.6;
-        }
-        .tools {
-            margin-top: 30px;
-        }
-        .tool {
-            margin-bottom: 14px;
-            padding: 14px;
-            background: #1e293b;
-            border-radius: 10px;
-            transition: 0.2s;
-        }
-        .tool:hover {
-            background: #334155;
-        }
-        a {
-            text-decoration: none;
-            color: #22c55e;
-            font-weight: bold;
-            font-size: 15px;
-        }
-        small {
-            display: block;
-            margin-top: 5px;
-            color: #94a3b8;
-        }
-    </style>
+<style>
+:root {
+  --bg: #04060f;
+  --surface: #07091a;
+  --surface2: #0c0e22;
+  --border: #111428;
+  --border2: #181e3c;
+  --ts: #3178c6;
+  --ts-dim: rgba(49,120,198,0.12);
+  --ts-dim2: rgba(49,120,198,0.06);
+  --js: #f7df1e;
+  --js-dim: rgba(247,223,30,0.1);
+  --js-dim2: rgba(247,223,30,0.05);
+  --py: #3776ab;
+  --py-dim: rgba(55,118,171,0.1);
+  --py-dim2: rgba(55,118,171,0.05);
+  --green: #22c55e;
+  --green-dim: rgba(34,197,94,0.1);
+  --green-dim2: rgba(34,197,94,0.05);
+  --purple: #a78bfa;
+  --purple-dim: rgba(167,139,250,0.08);
+  --text: #c0cce0;
+  --text-muted: #3a4870;
+  --text-dim: #101830;
+  --mono: 'JetBrains Mono', monospace;
+  --sans: 'Inter', sans-serif;
+  --r: 8px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 44px 44px;
+  opacity: 0.5;
+  pointer-events: none;
+  z-index: 0;
+}
+
+header {
+  border-bottom: 1px solid var(--border2);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(4,6,15,0.96);
+  backdrop-filter: blur(12px);
+}
+
+.header-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+  z-index: 1;
+}
+
+.logo-pill {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ts);
+  background: var(--ts-dim2);
+  border: 1px solid rgba(49,120,198,0.3);
+  border-radius: 3px;
+  padding: 3px 9px;
+}
+
+.logo-text {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.logo-text strong { color: var(--purple); font-weight: 500; }
+
+.wrapper {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 24px 80px;
+  position: relative;
+  z-index: 1;
+}
+
+/* HERO */
+.hero {
+  padding: 44px 0 30px;
+  border-bottom: 1px solid var(--border2);
+  margin-bottom: 26px;
+}
+
+.hero-eyebrow {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--purple);
+  margin-bottom: 14px;
+  opacity: 0.8;
+}
+
+h1 {
+  font-size: clamp(21px, 3vw, 29px);
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 10px;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+h1 em { font-style: normal; color: var(--purple); }
+
+.hero-sub {
+  font-size: 15px;
+  color: var(--text-muted);
+  max-width: 620px;
+  line-height: 1.75;
+  margin-bottom: 18px;
+}
+
+.hero-sub strong { color: var(--text); }
+
+.pill-row { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.pill {
+  font-family: var(--mono);
+  font-size: 10px;
+  padding: 3px 9px;
+  border-radius: 3px;
+  border: 1px solid;
+}
+
+.pill-ts     { color: var(--ts);     background: var(--ts-dim2);  border-color: rgba(49,120,198,0.3); }
+.pill-js     { color: var(--js);     background: var(--js-dim2);  border-color: rgba(247,223,30,0.3); }
+.pill-py     { color: var(--py);     background: var(--py-dim2);  border-color: rgba(55,118,171,0.3); }
+.pill-dim    { color: var(--text-muted); border-color: var(--border2); }
+
+/* TOOL */
+.tool-shell {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: var(--r);
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+
+.tool-topbar {
+  background: var(--surface2);
+  border-bottom: 1px solid var(--border2);
+  padding: 10px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.topbar-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* CONVERSION TABS */
+.conv-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--border2);
+  overflow-x: auto;
+}
+
+.conv-tab {
+  padding: 11px 20px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: color 0.15s;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  letter-spacing: 0.02em;
+}
+
+.conv-tab .from-lang { font-weight: 600; }
+.conv-tab .arrow { opacity: 0.4; }
+.conv-tab .to-lang { font-weight: 600; }
+.conv-tab.active { border-bottom-color: var(--purple); color: var(--text); }
+.conv-tab:hover:not(.active) { color: var(--text); }
+
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* EDITOR */
+.editor-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 420px;
+}
+
+.editor-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.editor-col:first-child { border-right: 1px solid var(--border2); }
+
+.col-head {
+  font-family: var(--mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+  padding: 7px 14px;
+  border-bottom: 1px solid var(--border2);
+  background: var(--surface2);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.lang-badge {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 3px;
+  border: 1px solid;
+}
+
+.lb-js { color: var(--js); background: var(--js-dim2); border-color: rgba(247,223,30,0.3); }
+.lb-ts { color: var(--ts); background: var(--ts-dim2); border-color: rgba(49,120,198,0.3); }
+.lb-py { color: var(--py); background: var(--py-dim2); border-color: rgba(55,118,171,0.3); }
+
+.code-textarea {
+  flex: 1;
+  width: 100%;
+  min-height: 370px;
+  padding: 14px;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.7;
+  background: var(--bg);
+  border: none;
+  color: var(--text);
+  resize: none;
+  tab-size: 2;
+}
+
+.code-textarea:focus { outline: none; }
+
+.code-output {
+  flex: 1;
+  padding: 14px;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.7;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 370px;
+  white-space: pre-wrap;
+  word-break: break-all;
+  overflow-y: auto;
+}
+
+.output-empty {
+  color: var(--text-dim);
+  font-size: 12px;
+}
+
+/* Action bar */
+.action-bar {
+  padding: 12px 18px;
+  border-top: 1px solid var(--border2);
+  background: var(--surface2);
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.btn-convert {
+  padding: 10px 26px;
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 600;
+  background: var(--purple);
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  letter-spacing: 0.03em;
+  transition: opacity 0.15s, box-shadow 0.15s;
+  box-shadow: 0 0 18px rgba(167,139,250,0.2);
+}
+
+.btn-convert:hover { opacity: 0.87; box-shadow: 0 0 26px rgba(167,139,250,0.36); }
+
+.btn-sm {
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 5px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  border: 1px solid;
+  transition: opacity 0.15s;
+}
+
+.btn-sm:hover { opacity: 0.75; }
+.btn-ghost { background: transparent; color: var(--text-muted); border-color: var(--border2); }
+.btn-green { background: var(--green-dim2); color: var(--green); border-color: rgba(34,197,94,0.25); }
+
+/* DIVIDER */
+hr.divider { border: none; border-top: 1px solid var(--border2); margin: 48px 0; }
+
+.content-section { margin-bottom: 48px; }
+
+.sec-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.sec-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--purple);
+  white-space: nowrap;
+  opacity: 0.7;
+}
+
+.sec-rule { flex: 1; height: 1px; background: var(--border2); }
+
+p { font-size: 14px; color: var(--text-muted); line-height: 1.8; margin-bottom: 10px; }
+p strong { color: var(--text); }
+
+code {
+  font-family: var(--mono);
+  font-size: 12px;
+  background: var(--surface2);
+  color: var(--purple);
+  padding: 2px 7px;
+  border-radius: 3px;
+  border: 1px solid var(--border2);
+}
+
+.dense-block {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: var(--r);
+  padding: 22px;
+  margin-top: 14px;
+}
+
+.dense-block p { margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--border2); }
+.dense-block p:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+
+.faq-list {
+  margin-top: 14px;
+  border: 1px solid var(--border2);
+  border-radius: var(--r);
+  overflow: hidden;
+}
+
+.faq-item { border-bottom: 1px solid var(--border2); }
+.faq-item:last-child { border-bottom: none; }
+
+.faq-q {
+  width: 100%;
+  text-align: left;
+  background: var(--surface);
+  border: none;
+  padding: 13px 18px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+  font-family: var(--sans);
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  transition: background 0.15s;
+}
+
+.faq-q:hover { background: var(--purple-dim); }
+.faq-arrow { font-family: var(--mono); font-size: 11px; color: var(--text-dim); transition: transform 0.2s; flex-shrink: 0; }
+.faq-item.open .faq-arrow { transform: rotate(180deg); }
+
+.faq-a {
+  display: none;
+  padding: 0 18px 13px;
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.75;
+  border-top: 1px solid var(--border2);
+  background: var(--bg);
+}
+
+.faq-item.open .faq-a { display: block; }
+.faq-a code { color: var(--purple); background: var(--purple-dim); }
+
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.otl {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: var(--r);
+  padding: 12px 14px;
+  text-decoration: none;
+  display: block;
+  transition: border-color 0.15s;
+}
+
+.otl:hover { border-color: rgba(167,139,250,0.3); }
+.otl-eye  { font-family: var(--mono); font-size: 9px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 4px; }
+.otl-name { font-family: var(--mono); font-size: 12px; color: var(--purple); font-weight: 500; }
+
+.tag-cloud { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 48px; }
+
+.tag {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text-muted);
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 100px;
+  padding: 4px 12px;
+  cursor: default;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.tag:hover { color: var(--purple); border-color: rgba(167,139,250,0.3); }
+
+footer { border-top: 1px solid var(--border2); padding: 20px 0; position: relative; z-index: 1; }
+
+.footer-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+footer p { font-family: var(--mono); font-size: 11px; color: var(--text-dim); margin: 0; }
+
+@media (max-width: 680px) {
+  .editor-split { grid-template-columns: 1fr; }
+  .editor-col:first-child { border-right: none; border-bottom: 1px solid var(--border2); }
+}
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "JS to TS Converter Tool",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Web",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Free online code converter tool. Convert JavaScript to TypeScript, Python to JavaScript, TypeScript to JavaScript, and Python to TypeScript. Instant client-side conversion with type annotations, syntax translation, and code transformation. No login required.",
+  "featureList": "JavaScript to TypeScript converter, Python to JavaScript converter, TypeScript to JavaScript converter, Python to TypeScript converter, type annotation generation, syntax translation"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I convert JavaScript to TypeScript?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "To convert JavaScript to TypeScript: (1) Rename .js files to .ts. (2) Add type annotations to function parameters and return types. (3) Replace var with const or let. (4) Add interface definitions for objects. (5) Fix any type errors reported by tsc. The converter above automates steps 2-4 by adding basic type annotations, converting var declarations, and generating interface stubs for object patterns."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I convert Python to JavaScript?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Converting Python to JavaScript involves syntax translation: def becomes function, print() becomes console.log(), elif becomes else if, True/False become true/false, None becomes null, and Python list comprehensions become Array.map() or filter() chains. Indentation-based blocks become curly brace blocks. String formatting with f-strings converts to template literals."
+      }
+    }
+  ]
+}
+</script>
+
 </head>
+
 <body>
 
-    <h1>Code Converter Tools</h1>
+<header>
+  <div class="header-inner">
+    <span class="logo-pill">JS/TS/PY</span>
+    <span class="logo-text"><strong>code-converter</strong> &middot; transform tools</span>
+  </div>
+</header>
 
-    <p>
-        Convert code across programming languages with powerful online tools.
-        Transform JavaScript, TypeScript, and Python code quickly and efficiently
-        to accelerate development workflows.
+<div class="wrapper">
+
+  <section class="hero">
+    <p class="hero-eyebrow">// Free Code Converter Tool</p>
+    <h1><em>JS to TS Converter</em> Tool &mdash;<br>JavaScript, TypeScript &amp; Python</h1>
+    <p class="hero-sub">
+      Convert <strong>JavaScript to TypeScript</strong>, Python to JavaScript, TypeScript to JavaScript, and Python to TypeScript — instantly in the browser. No login, no install.
     </p>
-
-    <p>
-        These tools are ideal for developers working across multiple stacks,
-        enabling faster migrations, experimentation, and cross-language development.
-    </p>
-
-    <div class="tools">
-
-        <div class="tool">
-            <a href="code_converter_multi_language/">Multi-Language Code Converter</a>
-            <small>Convert code between multiple programming languages.</small>
-        </div>
-
-        <div class="tool">
-            <a href="javascript_to_typescript_converter_online/">JavaScript to TypeScript</a>
-            <small>Convert JavaScript code into TypeScript.</small>
-        </div>
-
-        <div class="tool">
-            <a href="python_to_javascript_converter_online/">Python to JavaScript</a>
-            <small>Convert Python code into JavaScript.</small>
-        </div>
-
-        <div class="tool">
-            <a href="python_to_typescript_converter_online/">Python to TypeScript</a>
-            <small>Convert Python code into TypeScript.</small>
-        </div>
-
-        <div class="tool">
-            <a href="typescript_to_javascript_converter_online/">TypeScript to JavaScript</a>
-            <small>Convert TypeScript into JavaScript.</small>
-        </div>
-
+    <div class="pill-row">
+      <span class="pill pill-js">JS</span>
+      <span class="pill pill-ts">TypeScript</span>
+      <span class="pill pill-py">Python</span>
+      <span class="pill pill-dim">Instant · Client-side</span>
+      <span class="pill pill-dim">Free · No login</span>
     </div>
+  </section>
+
+  <!-- TOOL -->
+
+  <div class="tool-shell">
+    <div class="tool-topbar">
+      <span class="topbar-label">// Code Converter</span>
+      <div style="display:flex;gap:8px;">
+        <button class="btn-sm btn-green" id="sampleBtn" onclick="loadSample()">Sample</button>
+        <button class="btn-sm btn-ghost" onclick="clearEditor()">Clear</button>
+      </div>
+    </div>
+
+
+<div class="conv-tabs">
+  <button class="conv-tab active" id="ctab-jsts" onclick="switchConv('jsts')">
+    <span class="from-lang" style="color:var(--js)">JS</span>
+    <span class="arrow">&#8594;</span>
+    <span class="to-lang" style="color:var(--ts)">TypeScript</span>
+  </button>
+  <button class="conv-tab" id="ctab-pyjs" onclick="switchConv('pyjs')">
+    <span class="from-lang" style="color:var(--py)">Python</span>
+    <span class="arrow">&#8594;</span>
+    <span class="to-lang" style="color:var(--js)">JavaScript</span>
+  </button>
+  <button class="conv-tab" id="ctab-tsjs" onclick="switchConv('tsjs')">
+    <span class="from-lang" style="color:var(--ts)">TypeScript</span>
+    <span class="arrow">&#8594;</span>
+    <span class="to-lang" style="color:var(--js)">JavaScript</span>
+  </button>
+  <button class="conv-tab" id="ctab-pyts" onclick="switchConv('pyts')">
+    <span class="from-lang" style="color:var(--py)">Python</span>
+    <span class="arrow">&#8594;</span>
+    <span class="to-lang" style="color:var(--ts)">TypeScript</span>
+  </button>
+</div>
+
+<!-- JS to TS -->
+<div class="tab-panel active" id="panel-jsts">
+  <div class="editor-split">
+    <div class="editor-col">
+      <div class="col-head">
+        <span>// Input</span>
+        <span class="lang-badge lb-js">JavaScript</span>
+      </div>
+      <textarea class="code-textarea" id="input-jsts" spellcheck="false" placeholder="// Paste JavaScript code here..."></textarea>
+    </div>
+    <div class="editor-col">
+      <div class="col-head">
+        <span>// Output</span>
+        <span class="lang-badge lb-ts">TypeScript</span>
+      </div>
+      <div class="code-output" id="output-jsts"><span class="output-empty">// TypeScript output will appear here...</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- Python to JS -->
+<div class="tab-panel" id="panel-pyjs">
+  <div class="editor-split">
+    <div class="editor-col">
+      <div class="col-head">
+        <span>// Input</span>
+        <span class="lang-badge lb-py">Python</span>
+      </div>
+      <textarea class="code-textarea" id="input-pyjs" spellcheck="false" placeholder="# Paste Python code here..."></textarea>
+    </div>
+    <div class="editor-col">
+      <div class="col-head">
+        <span>// Output</span>
+        <span class="lang-badge lb-js">JavaScript</span>
+      </div>
+      <div class="code-output" id="output-pyjs"><span class="output-empty">// JavaScript output will appear here...</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- TS to JS -->
+<div class="tab-panel" id="panel-tsjs">
+  <div class="editor-split">
+    <div class="editor-col">
+      <div class="col-head">
+        <span>// Input</span>
+        <span class="lang-badge lb-ts">TypeScript</span>
+      </div>
+      <textarea class="code-textarea" id="input-tsjs" spellcheck="false" placeholder="// Paste TypeScript code here..."></textarea>
+    </div>
+    <div class="editor-col">
+      <div class="col-head">
+        <span>// Output</span>
+        <span class="lang-badge lb-js">JavaScript</span>
+      </div>
+      <div class="code-output" id="output-tsjs"><span class="output-empty">// JavaScript output will appear here...</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- Python to TS -->
+<div class="tab-panel" id="panel-pyts">
+  <div class="editor-split">
+    <div class="editor-col">
+      <div class="col-head">
+        <span>// Input</span>
+        <span class="lang-badge lb-py">Python</span>
+      </div>
+      <textarea class="code-textarea" id="input-pyts" spellcheck="false" placeholder="# Paste Python code here..."></textarea>
+    </div>
+    <div class="editor-col">
+      <div class="col-head">
+        <span>// Output</span>
+        <span class="lang-badge lb-ts">TypeScript</span>
+      </div>
+      <div class="code-output" id="output-pyts"><span class="output-empty">// TypeScript output will appear here...</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="action-bar">
+  <button class="btn-convert" onclick="runConvert()">Convert</button>
+  <button class="btn-sm btn-ghost" onclick="copyOutput()">Copy Output</button>
+  <span id="copyFb" style="font-family:var(--mono);font-size:11px;color:var(--green);display:none;">Copied!</span>
+</div>
+
+
+  </div>
+
+  <hr class="divider">
+
+  <section class="content-section">
+    <div class="sec-head">
+      <span class="sec-label">JS to TS converter guide</span>
+      <span class="sec-rule"></span>
+    </div>
+    <p><strong>Converting JavaScript to TypeScript</strong> is one of the most common code migration tasks. TypeScript is a strict superset of JavaScript — every valid JS file is valid TypeScript, but TypeScript adds optional static typing. The converter above automates the most common transformations.</p>
+    <div class="dense-block">
+      <p><strong>var to const / let</strong><br>
+      <code>var</code> has function scope and allows re-declaration. TypeScript best practice is <code>const</code> for values that don't change and <code>let</code> for mutable variables. The converter replaces <code>var</code> with <code>const</code> by default. You can manually change to <code>let</code> where reassignment is needed.</p>
+      <p><strong>Adding type annotations</strong><br>
+      Functions without parameter types get <code>any</code> annotations as a starting point: <code>function greet(name)</code> becomes <code>function greet(name: any): any</code>. Replace <code>any</code> with specific types like <code>string</code>, <code>number</code>, <code>User[]</code>, etc. Enable <code>noImplicitAny</code> in tsconfig to enforce this.</p>
+      <p><strong>Object literals to interfaces</strong><br>
+      Object patterns become interface stubs. <code>const user = { name: 'Alice', age: 30 }</code> gets an <code>interface User</code> definition above it. TypeScript uses structural typing — the interface just needs to match the shape.</p>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <div class="sec-head">
+      <span class="sec-label">Python to JavaScript guide</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="dense-block">
+      <p><strong>Key syntax differences</strong><br>
+      Python uses indentation for blocks; JavaScript uses curly braces. <code>def</code> becomes <code>function</code>. <code>elif</code> becomes <code>else if</code>. <code>True</code>/<code>False</code>/<code>None</code> become <code>true</code>/<code>false</code>/<code>null</code>. Python <code>and</code>/<code>or</code>/<code>not</code> become <code>&amp;&amp;</code>/<code>||</code>/<code>!</code>.</p>
+      <p><strong>String formatting</strong><br>
+      Python f-strings — <code>f"Hello {name}"</code> — become JavaScript template literals: <code>`Hello ${name}`</code>. <code>.format()</code> calls convert to template literals. String multiplication <code>"x" * 3</code> becomes <code>"x".repeat(3)</code>.</p>
+      <p><strong>List comprehensions</strong><br>
+      <code>[x * 2 for x in items]</code> becomes <code>items.map(x =&gt; x * 2)</code>. Filtered comprehensions <code>[x for x in items if x &gt; 0]</code> become <code>items.filter(x =&gt; x &gt; 0)</code>. Nested comprehensions flatten into chained <code>map</code>/<code>filter</code> or <code>flatMap</code> calls.</p>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <div class="sec-head">
+      <span class="sec-label">FAQ</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">How do I use this JS to TS converter tool?<span class="faq-arrow">&#9660;</span></button>
+        <div class="faq-a">Select the JS → TypeScript tab, paste your JavaScript code in the left panel, and click Convert. The right panel shows TypeScript output with type annotations added. Copy the output and save it as a <code>.ts</code> file. Review and refine the generated <code>any</code> types with specific types for production use.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Is automatic JavaScript to TypeScript conversion accurate?<span class="faq-arrow">&#9660;</span></button>
+        <div class="faq-a">Client-side conversion handles structural transformations — <code>var</code> to <code>const</code>, basic type annotations, interface stubs — but cannot infer runtime types. The output is a starting point: replace <code>any</code> with specific types as you understand your data structures. For large codebases, tools like <code>ts-migrate</code> by Airbnb or TypeScript's own migration guide provide more comprehensive transformations.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Can you fully convert Python to JavaScript?<span class="faq-arrow">&#9660;</span></button>
+        <div class="faq-a">Syntax can be translated automatically, but semantics differ. Python has generators, decorators, multiple inheritance, tuple unpacking, and a different module system. Some Python patterns have no direct JavaScript equivalent. The converter handles common patterns — functions, classes, loops, conditionals, string formatting — but complex Python idioms require manual review.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">How do I convert TypeScript back to JavaScript?<span class="faq-arrow">&#9660;</span></button>
+        <div class="faq-a">Use the TS → JavaScript tab above for quick conversion. For production, use the TypeScript compiler: <code>tsc --outDir ./dist</code>. Or use <code>tsc --noEmit false</code> to emit JavaScript files. Babel with <code>@babel/preset-typescript</code> strips types without type checking. For a single file, <code>tsc --allowJs --checkJs false file.ts</code> outputs the JavaScript equivalent.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <div class="sec-head">
+      <span class="sec-label">More tools</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="tools-grid">
+      <a href="javascript_to_typescript_converter_online/" class="otl">
+        <p class="otl-eye">js to ts //</p>
+        <span class="otl-name">JS to TypeScript</span>
+      </a>
+      <a href="python_to_javascript_converter_online/" class="otl">
+        <p class="otl-eye">py to js //</p>
+        <span class="otl-name">Python to JavaScript</span>
+      </a>
+      <a href="typescript_to_javascript_converter_online/" class="otl">
+        <p class="otl-eye">ts to js //</p>
+        <span class="otl-name">TypeScript to JavaScript</span>
+      </a>
+      <a href="python_to_typescript_converter_online/" class="otl">
+        <p class="otl-eye">py to ts //</p>
+        <span class="otl-name">Python to TypeScript</span>
+      </a>
+      <a href="code_converter_multi_language/" class="otl">
+        <p class="otl-eye">multi //</p>
+        <span class="otl-name">Multi-Language Converter</span>
+      </a>
+    </div>
+  </section>
+
+  <div class="tag-cloud">
+    <span class="tag">js to ts converter tool</span>
+    <span class="tag">javascript to typescript converter</span>
+    <span class="tag">javascript converter</span>
+    <span class="tag">typescript converter</span>
+    <span class="tag">python to js converter</span>
+    <span class="tag">convert python to javascript</span>
+    <span class="tag">convert js to python</span>
+    <span class="tag">typescript to javascript online</span>
+    <span class="tag">javascript to typescript online free</span>
+    <span class="tag">python javascript syntax translation</span>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <p>js-to-ts-converter &middot; python-to-javascript &middot; free &middot; no login</p>
+    <p>javascript &middot; typescript &middot; python &middot; code conversion</p>
+  </div>
+</footer>
+
+<script>
+var activeConv = 'jsts';
+
+var SAMPLES = {
+  jsts: [
+    'var userName = "Alice";',
+    'var userAge = 30;',
+    '',
+    'function greetUser(name, greeting) {',
+    '  return greeting + ", " + name + "!";',
+    '}',
+    '',
+    'var user = {',
+    '  name: "Alice",',
+    '  age: 30,',
+    '  active: true',
+    '};',
+    '',
+    'function fetchUser(id) {',
+    '  return fetch("/api/users/" + id)',
+    '    .then(function(res) { return res.json(); });',
+    '}',
+    '',
+    'var users = ["Alice", "Bob", "Carol"];',
+    'var activeUsers = users.filter(function(u) { return u.active; });'
+  ].join('\n'),
+
+  pyjs: [
+    'def greet_user(name, greeting="Hello"):',
+    '    return f"{greeting}, {name}!"',
+    '',
+    'class User:',
+    '    def __init__(self, name, age):',
+    '        self.name = name',
+    '        self.age = age',
+    '',
+    '    def is_adult(self):',
+    '        return self.age >= 18',
+    '',
+    'users = ["Alice", "Bob", "Carol"]',
+    'active = [u for u in users if len(u) > 3]',
+    '',
+    'x = 10',
+    'if x > 5:',
+    '    print(f"x is {x}")',
+    'elif x == 5:',
+    '    print("x is five")',
+    'else:',
+    '    print("x is small")'
+  ].join('\n'),
+
+  tsjs: [
+    'interface User {',
+    '  id: number;',
+    '  name: string;',
+    '  email: string;',
+    '  active: boolean;',
+    '}',
+    '',
+    'const greetUser = (user: User): string => {',
+    '  return `Hello, ${user.name}!`;',
+    '};',
+    '',
+    'async function fetchUser(id: number): Promise<User> {',
+    '  const response = await fetch(`/api/users/${id}`);',
+    '  return response.json() as User;',
+    '}',
+    '',
+    'const users: User[] = [];',
+    'const active = users.filter((u: User) => u.active);'
+  ].join('\n'),
+
+  pyts: [
+    'from typing import List, Optional',
+    '',
+    'def calculate_total(prices: List[float], discount: Optional[float] = None) -> float:',
+    '    total = sum(prices)',
+    '    if discount is not None:',
+    '        total = total * (1 - discount)',
+    '    return total',
+    '',
+    'class ShoppingCart:',
+    '    def __init__(self):',
+    '        self.items = []',
+    '        self.discount = None',
+    '',
+    '    def add_item(self, price: float) -> None:',
+    '        self.items.append(price)',
+    '',
+    '    def get_total(self) -> float:',
+    '        return calculate_total(self.items, self.discount)'
+  ].join('\n')
+};
+
+// ─── JS TO TS ───
+function convertJsToTs(code) {
+  var lines = code.split('\n');
+  var output = [];
+  var interfaces = [];
+
+  // Detect object literals for interface generation
+  var objPattern = /^(?:var|let|const)\s+(\w+)\s*=\s*\{/;
+  for (var i = 0; i < lines.length; i++) {
+    var m = lines[i].match(objPattern);
+    if (m) {
+      var objName = m[1].charAt(0).toUpperCase() + m[1].slice(1);
+      var props = [];
+      var j = i + 1;
+      while (j < lines.length && lines[j].indexOf('}') === -1) {
+        var propMatch = lines[j].match(/\s*(\w+)\s*:\s*(.+?)[,\s]*$/);
+        if (propMatch) {
+          var val = propMatch[2].trim().replace(/,$/, '');
+          var type = 'any';
+          if (val === 'true' || val === 'false') type = 'boolean';
+          else if (!isNaN(parseFloat(val))) type = 'number';
+          else if (val.charAt(0) === '"' || val.charAt(0) === "'") type = 'string';
+          else if (val.charAt(0) === '[') type = 'any[]';
+          props.push('  ' + propMatch[1] + ': ' + type + ';');
+        }
+        j++;
+      }
+      if (props.length > 0) {
+        interfaces.push('interface ' + objName + ' {');
+        props.forEach(function(p) { interfaces.push(p); });
+        interfaces.push('}');
+        interfaces.push('');
+      }
+    }
+  }
+
+  // Process each line
+  for (var k = 0; k < lines.length; k++) {
+    var line = lines[k];
+
+    // var -> const
+    line = line.replace(/\bvar\b/g, 'const');
+
+    // function params -> typed params
+    line = line.replace(/function\s+(\w+)\s*\(([^)]*)\)/g, function(match, fname, params) {
+      if (!params.trim()) return 'function ' + fname + '(): any';
+      var typed = params.split(',').map(function(p) {
+        var t = p.trim();
+        if (!t) return t;
+        if (t.indexOf(':') !== -1) return p;
+        return t + ': any';
+      }).join(', ');
+      return 'function ' + fname + '(' + typed + '): any';
+    });
+
+    // Arrow functions with params
+    line = line.replace(/\(([^)]+)\)\s*=>/g, function(match, params) {
+      var typed = params.split(',').map(function(p) {
+        var t = p.trim();
+        if (!t || t.indexOf(':') !== -1) return p;
+        return t + ': any';
+      }).join(', ');
+      return '(' + typed + ') =>';
+    });
+
+    output.push(line);
+  }
+
+  var result = interfaces.concat(output);
+  return result.join('\n');
+}
+
+// ─── TS TO JS ───
+function convertTsToJs(code) {
+  var lines = code.split('\n');
+  var output = [];
+  var inInterface = false;
+  var braceDepth = 0;
+
+  for (var i = 0; i < lines.length; i++) {
+    var line = lines[i];
+
+    // Skip interface declarations
+    if (/^\s*interface\s+\w+/.test(line)) { inInterface = true; continue; }
+    if (inInterface) {
+      if (line.indexOf('{') !== -1) braceDepth++;
+      if (line.indexOf('}') !== -1) {
+        braceDepth--;
+        if (braceDepth <= 0) { inInterface = false; braceDepth = 0; }
+      }
+      continue;
+    }
+
+    // Skip type alias lines
+    if (/^\s*type\s+\w+\s*=/.test(line)) continue;
+
+    // Remove type annotations from params: (x: string, y: number) -> (x, y)
+    line = line.replace(/(\w+)\s*:\s*(?:string|number|boolean|any|void|never|unknown|object|null|undefined|[\w<>\[\]|&]+)/g, function(match, param) {
+      // keep if it looks like a variable assignment not a type annotation
+      return param;
+    });
+
+    // Remove return type annotations: ): TypeName {  ->  ) {
+    line = line.replace(/\)\s*:\s*[\w<>\[\]|&, ]+\s*(\{|=>)/g, function(match, end) {
+      return ') ' + end;
+    });
+
+    // Remove generic type parameters <T>, <T, U>, etc on functions
+    line = line.replace(/(<[A-Z][^>]*>)(\s*\()/g, '$2');
+
+    // Remove as Type casts
+    line = line.replace(/\s+as\s+[\w<>\[\]]+/g, '');
+
+    // Remove ! non-null assertion
+    line = line.replace(/!(\s*[.;\)\],])/g, '$1');
+
+    // Remove readonly keyword
+    line = line.replace(/\breadonly\b\s*/g, '');
+
+    // Remove access modifiers
+    line = line.replace(/\b(?:public|private|protected)\s+/g, '');
+
+    output.push(line);
+  }
+
+  return output.join('\n');
+}
+
+// ─── PYTHON TO JS ───
+function convertPyToJs(code) {
+  var lines = code.split('\n');
+  var output = [];
+  var indentStack = [0];
+  var braceStack = [];
+
+  function getIndent(line) {
+    var m = line.match(/^(\s*)/);
+    return m ? m[1].length : 0;
+  }
+
+  function closeBlocks(currentIndent) {
+    while (indentStack.length > 1 && currentIndent <= indentStack[indentStack.length - 1]) {
+      indentStack.pop();
+      var b = braceStack.pop();
+      if (b) output.push(b.indent + '}');
+    }
+  }
+
+  for (var i = 0; i < lines.length; i++) {
+    var line = lines[i];
+    var trimmed = line.trim();
+
+    if (!trimmed || trimmed.charAt(0) === '#') {
+      output.push(trimmed.charAt(0) === '#' ? line.replace(/^(\s*)#/, '$1//') : '');
+      continue;
+    }
+
+    var indent = getIndent(line);
+    var indStr = line.match(/^(\s*)/)[1];
+
+    closeBlocks(indent);
+
+    // Translate line
+    var out = trimmed;
+
+    // comments
+    out = out.replace(/#(.*)$/, '//$1');
+
+    // def function
+    out = out.replace(/^def\s+(\w+)\s*\(([^)]*)\)\s*(?:->[^:]+)?:/, function(match, fname, params) {
+      var jsParams = params.split(',').map(function(p) {
+        var t = p.trim();
+        var eq = t.indexOf('=');
+        if (eq !== -1) {
+          return t.substring(0, eq).trim() + ' = ' + t.substring(eq + 1).trim();
+        }
+        var colon = t.indexOf(':');
+        if (colon !== -1) t = t.substring(0, colon).trim();
+        return t;
+      }).filter(Boolean).join(', ');
+      return 'function ' + fname + '(' + jsParams + ')';
+    });
+
+    // class
+    out = out.replace(/^class\s+(\w+)\s*(?:\([^)]*\))?:/, function(match, cname) {
+      return 'class ' + cname;
+    });
+
+    // __init__ -> constructor
+    out = out.replace(/^function __init__\(([^)]*)\)/, function(match, params) {
+      var cleaned = params.replace(/\bself\s*,?\s*/g, '').replace(/\bself\b/g, '').trim();
+      return 'constructor(' + cleaned + ')';
+    });
+
+    // self. -> this.
+    out = out.replace(/\bself\./g, 'this.');
+    out = out.replace(/\bself\b/g, '');
+
+    // f-strings: f"...{var}..." -> `...${var}...`
+    out = out.replace(/f"([^"]*)"/g, function(match, content) {
+      return '`' + content.replace(/\{(\w+)\}/g, '${$1}') + '`';
+    });
+    out = out.replace(/f'([^']*)'/g, function(match, content) {
+      return '`' + content.replace(/\{(\w+)\}/g, '${$1}') + '`';
+    });
+
+    // print -> console.log
+    out = out.replace(/\bprint\s*\(/, 'console.log(');
+
+    // Python booleans/None
+    out = out.replace(/\bTrue\b/g, 'true');
+    out = out.replace(/\bFalse\b/g, 'false');
+    out = out.replace(/\bNone\b/g, 'null');
+
+    // Logical operators
+    out = out.replace(/\band\b/g, '&&');
+    out = out.replace(/\bor\b/g, '||');
+    out = out.replace(/\bnot\b\s*/g, '!');
+
+    // elif -> else if
+    out = out.replace(/^elif\s+(.+):$/, 'else if ($1)');
+
+    // if/elif/while/for with colon -> with (){}
+    out = out.replace(/^if\s+(.+):$/, 'if ($1)');
+    out = out.replace(/^while\s+(.+):$/, 'while ($1)');
+    out = out.replace(/^else:$/, 'else');
+
+    // for x in range(n)
+    out = out.replace(/^for\s+(\w+)\s+in\s+range\((\d+)\):$/, 'for (let $1 = 0; $1 < $2; $1++)');
+    out = out.replace(/^for\s+(\w+)\s+in\s+range\((\w+)\):$/, 'for (let $1 = 0; $1 < $2; $1++)');
+
+    // for x in items
+    out = out.replace(/^for\s+(\w+)\s+in\s+(\w+):$/, 'for (const $1 of $2)');
+
+    // return -> return
+    // (no change needed)
+
+    // string methods
+    out = out.replace(/\.append\(/g, '.push(');
+    out = out.replace(/\.upper\(\)/g, '.toUpperCase()');
+    out = out.replace(/\.lower\(\)/g, '.toLowerCase()');
+    out = out.replace(/\.strip\(\)/g, '.trim()');
+    out = out.replace(/\blen\((\w+)\)/g, '$1.length');
+
+    // import -> // import (comment out, structure differs)
+    out = out.replace(/^import\s+(.+)$/, '// import $1');
+    out = out.replace(/^from\s+(\S+)\s+import\s+(.+)$/, '// from $1 import $2');
+
+    // Check if line opens a block
+    var opensBlock = out.endsWith(')') &&
+      (out.startsWith('if ') || out.startsWith('else') || out.startsWith('for ') ||
+       out.startsWith('while ') || out.startsWith('function ') || out.startsWith('class ') ||
+       out.startsWith('constructor('));
+
+    var isClassDef = out.match(/^class\s+\w+/);
+
+    if (opensBlock || isClassDef || out === 'else') {
+      output.push(indStr + out + ' {');
+      indentStack.push(indent + 4);
+      braceStack.push({ indent: indStr });
+    } else {
+      output.push(indStr + out);
+    }
+  }
+
+  closeBlocks(0);
+  return output.join('\n');
+}
+
+// ─── PYTHON TO TS ───
+function convertPyToTs(code) {
+  var js = convertPyToJs(code);
+  var ts = convertJsToTs(js);
+  // Fix function signatures for typed Python
+  ts = ts.replace(/:\s*List\[(\w+)\]/g, ': $1[]');
+  ts = ts.replace(/:\s*Optional\[(\w+)\]/g, ': $1 | null');
+  ts = ts.replace(/:\s*Dict\[(\w+),\s*(\w+)\]/g, ': Record<$1, $2>');
+  ts = ts.replace(/:\s*Tuple\[([^\]]+)\]/g, ': [$1]');
+  return ts;
+}
+
+// ─── CONVERTERS MAP ───
+var CONVERTERS = {
+  jsts: convertJsToTs,
+  pyjs: convertPyToJs,
+  tsjs: convertTsToJs,
+  pyts: convertPyToTs
+};
+
+function switchConv(id) {
+  activeConv = id;
+  document.querySelectorAll('.conv-tab').forEach(function(b) { b.classList.remove('active'); });
+  document.querySelectorAll('.tab-panel').forEach(function(p) { p.classList.remove('active'); });
+  document.getElementById('ctab-' + id).classList.add('active');
+  document.getElementById('panel-' + id).classList.add('active');
+}
+
+function runConvert() {
+  var inputEl = document.getElementById('input-' + activeConv);
+  var outputEl = document.getElementById('output-' + activeConv);
+  var code = inputEl.value.trim();
+
+  if (!code) {
+    outputEl.textContent = '// Paste code in the left panel first.';
+    return;
+  }
+
+  var converter = CONVERTERS[activeConv];
+  var result = converter(code);
+  outputEl.textContent = result;
+}
+
+function copyOutput() {
+  var outputEl = document.getElementById('output-' + activeConv);
+  var text = outputEl.textContent;
+  if (!text || text.indexOf('// ') === 0) return;
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(showCopy);
+  } else {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    showCopy();
+  }
+}
+
+function showCopy() {
+  var fb = document.getElementById('copyFb');
+  fb.style.display = 'inline';
+  setTimeout(function() { fb.style.display = 'none'; }, 2000);
+}
+
+function loadSample() {
+  var inputEl = document.getElementById('input-' + activeConv);
+  inputEl.value = SAMPLES[activeConv] || '';
+  runConvert();
+}
+
+function clearEditor() {
+  var inputEl = document.getElementById('input-' + activeConv);
+  var outputEl = document.getElementById('output-' + activeConv);
+  inputEl.value = '';
+  outputEl.innerHTML = '<span class="output-empty">// Output will appear here...</span>';
+}
+
+function toggleFaq(btn) {
+  btn.parentElement.classList.toggle('open');
+}
+</script>
 
 </body>
 </html>
